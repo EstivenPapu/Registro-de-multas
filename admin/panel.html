@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.C · Panel administrativo</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../config.js"></script>
+    <script type="module" src="panel.js"></script>
+</head>
+<body class="body">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="container">
+        <header class="header">
+            <div class="img"><img src="../img/logo ssp.png" alt="Logo de la J.A.C" width="48" height="48"></div>
+            <div class="titulo"><h1>Panel J.A.C</h1><p>Administración</p></div>
+            <div class="usuario"><button class="btn btn-ghost" type="button" title="Cerrar sesión en Supabase">Cerrar sesión</button></div>
+        </header>
+
+        <main class="main" id="main">
+            <div class="admin-shell">
+                <p class="note-preview"><strong>Parte 2.</strong> Conectado a Supabase si tienes <code>config.js</code> + <code>schema.sql</code>. Sin config, no hay datos.</p>
+
+                <nav class="admin-nav" aria-label="Secciones administrativas">
+                    <a href="panel.html" aria-current="page">Panel</a>
+                    <a href="tipos-multa.html">Tipos de multa</a>
+                    <a href="asignar-multas.html">Asignar multas</a>
+                    <a href="personas.html">Personas</a>
+                    <a href="accesos.html">Accesos</a>
+                </nav>
+
+                <section class="card" aria-labelledby="resumen">
+                    <h2 id="resumen">Resumen</h2>
+                    <div class="crud-grid">
+                        <div class="card"><h3>Multas pendientes</h3><p>—</p></div>
+                        <div class="card"><h3>Personas registradas</h3><p>—</p></div>
+                        <div class="card"><h3>Accesos activos</h3><p>—</p></div>
+                        <div class="card"><h3>Total pendiente</h3><p>—</p></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer"><p>J.A.C - Junta de Acción Comunal</p></footer>
+    </div>
+</body>
+</html>

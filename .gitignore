@@ -1,0 +1,8 @@
+# Secretos / config local
+config.js
+.env
+.env.*
+
+# No subir dependencias ni salida de build
+node_modules/
+dist/

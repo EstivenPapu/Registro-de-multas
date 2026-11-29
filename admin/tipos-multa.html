@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.C · CRUD Tipos de multa</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../config.js"></script>
+    <script type="module" src="tipos-multa.js"></script>
+</head>
+<body class="body">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="container">
+        <header class="header">
+            <div class="img"><img src="../img/logo ssp.png" alt="Logo de la J.A.C" width="48" height="48"></div>
+            <div class="titulo"><h1>Tipos de multa</h1><p>Crear · leer · actualizar · eliminar</p></div>
+            <div class="usuario"><a class="btn btn-ghost" href="panel.html">Panel</a></div>
+        </header>
+
+        <main class="main" id="main">
+            <div class="admin-shell">
+                <nav class="admin-nav" aria-label="Secciones administrativas">
+                    <a href="panel.html">Panel</a>
+                    <a href="tipos-multa.html" aria-current="page">Tipos de multa</a>
+                    <a href="asignar-multas.html">Asignar multas</a>
+                    <a href="multas.html">Multas (antes)</a>
+                    <a href="personas.html">Personas</a>
+                    <a href="accesos.html">Accesos</a>
+                </nav>
+
+                <p class="note-preview"><strong>Parte 2.</strong> Definiciones reutilizables `tipos_multa`. Editar `motivo`/`valor` afecta todos los asignados. `activa=false` oculta sin borrar.</p>
+
+                <div class="crud-grid">
+                    <section class="card" aria-labelledby="form-titulo">
+                        <h2 id="form-titulo">Nuevo tipo de multa</h2>
+                        <form id="tipo-form" novalidate>
+                            <div class="field">
+                                <label for="motivo">Motivo</label>
+                                <input type="text" id="motivo" name="motivo" placeholder="Jornada de aseo" required>
+                            </div>
+                            <div class="field">
+                                <label for="valor">Valor (COP)</label>
+                                <input type="number" id="valor" name="valor" min="0" step="100" placeholder="12000" required>
+                            </div>
+                            <div class="field">
+                                <label for="descripcion">Descripción (opcional)</label>
+                                <textarea id="descripcion" name="descripcion" rows="2"></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="activa">Estado</label>
+                                <select id="activa" name="activa">
+                                    <option value="true">Activa</option>
+                                    <option value="false">Inactiva</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" type="submit" style="width:100%;">Crear tipo</button>
+                        </form>
+                    </section>
+
+                    <section class="card" aria-labelledby="lista-titulo">
+                        <h2 id="lista-titulo">Tipos registrados</h2>
+                        <div class="crud-bar"><span class="hint" id="tipo-count">0 registros</span></div>
+                        <div class="table-wrap">
+                            <table class="crud">
+                                <thead><tr><th>Motivo</th><th>Valor</th><th>Activa</th><th>Descripción</th><th><span class="visually-hidden">Acciones</span></th></tr></thead>
+                                <tbody id="tipos-tbody"><tr><td colspan="5"><div class="empty-state">Sin tipos. Crea el primero.</div></td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer"><p>J.A.C - Junta de Acción Comunal</p></footer>
+    </div>
+</body>
+</html>

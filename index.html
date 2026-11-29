@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multas J.A.C</title>
+    <title>Multas J.A.C · Consulta de multas</title>
+    <meta name="description" content="Consulta tus multas pendientes y tu estado de paz y salvo. Junta de Acción Comunal.">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script src="config.js"></script>
+    <script type="module" src="script.js"></script>
 </head>
 <body class="body">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
     <div class="container">
         <header class="header">
-
             <div class="img">
-                <img src="img/logo ssp.png" alt="Logo de la J.A.C">
+                <img src="img/logo ssp.png" alt="Logo de la J.A.C" width="48" height="48">
             </div>
 
             <div class="titulo">
@@ -21,30 +23,46 @@
             </div>
 
             <div class="usuario">
-                <button class="btn btn-usuario">J.A.C</button>
+                <a class="btn btn-usuario" href="admin/index.html" aria-label="J.A.C — acceso administrativo. Iniciar sesión">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> J.A.C
+                </a>
             </div>
-
         </header>
-        <main class="main">
-            <section class="consulta-multas">
 
-                <h1>Consulta tus multas</h1>
+        <main class="main" id="main">
+            <section class="consulta-multas card" aria-labelledby="consulta-titulo">
+                <h2 id="consulta-titulo">Consulta tus multas</h2>
+                <p class="lead">Ingresa el número de tu casa para ver tus multas pendientes o tu paz y salvo.</p>
 
-                <form class="formulario-consulta" id="formulario">
-                    <label for="casa"><p>Ingrese numero de la casa</p></label>
-                    <input type="text" id="casa" name="casa" class="input-consulta"  placeholder="Ejem: 30, 15, 27" autocomplete="off">
-                    <button class="btn btn-consultar" type="submit">Consultar</button>
+                <form class="formulario-consulta" id="formulario" novalidate>
+                    <div class="field" style="width:100%; max-width:320px; margin-bottom:0;">
+                        <label for="casa">Número de la casa</label>
+                        <input
+                            type="number"
+                            id="casa"
+                            name="casa"
+                            class="input-consulta"
+                            inputmode="numeric"
+                            min="1"
+                            step="1"
+                            placeholder="Ejem: 30, 15, 27"
+                            autocomplete="off"
+                            aria-describedby="casa-help casa-error"
+                            aria-invalid="false"
+                            required>
+                        <p class="hint" id="casa-help">Usa solo números. Ejem: 30, 15, 27.</p>
+                        <p class="field-error" id="casa-error" role="alert" hidden></p>
+                    </div>
+                    <button class="btn btn-primary btn-consultar" type="submit">Consultar</button>
                 </form>
-
             </section>
 
-            <section class="oculto resultado" id="resultado">
-
-            </section>
+            <section class="oculto resultado" id="resultado" aria-live="polite" aria-atomic="true" tabindex="-1"></section>
         </main>
+
         <footer class="footer">
-            <p>J.A.C - Junta de Accion Comunal</p>
-            <p>&copy; 2026 Todos los dereechos reservados</p>
+            <p>J.A.C - Junta de Acción Comunal</p>
+            <p>&copy; 2026 Todos los derechos reservados</p>
         </footer>
     </div>
 </body>

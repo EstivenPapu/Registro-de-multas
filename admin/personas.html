@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.C · CRUD Personas</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../config.js"></script>
+    <script type="module" src="personas.js"></script>
+</head>
+<body class="body">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="container">
+        <header class="header">
+            <div class="img"><img src="../img/logo ssp.png" alt="Logo de la J.A.C" width="48" height="48"></div>
+            <div class="titulo"><h1>Personas</h1><p>Crear · leer · actualizar · eliminar</p></div>
+            <div class="usuario"><a class="btn btn-ghost" href="panel.html">Panel</a></div>
+        </header>
+
+        <main class="main" id="main">
+            <div class="admin-shell">
+                <nav class="admin-nav" aria-label="Secciones administrativas">
+                    <a href="panel.html">Panel</a>
+                    <a href="multas.html">Multas</a>
+                    <a href="personas.html" aria-current="page">Personas</a>
+                    <a href="accesos.html">Accesos</a>
+                </nav>
+
+                <p class="note-preview"><strong>Parte 2.</strong> CRUD real con Supabase si hay <code>config.js</code> + <code>schema.sql</code> + acceso admin.</p>
+
+                <div class="crud-grid">
+                    <section class="card" aria-labelledby="form-titulo">
+                        <h2 id="form-titulo">Nueva persona</h2>
+                        <form id="persona-form" novalidate>
+                            <div class="field">
+                                <label for="nombre">Nombre</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="María Gómez" required>
+                            </div>
+                            <div class="field">
+                                <label for="casa">Número de casa</label>
+                                <input type="number" id="casa" name="casa" min="1" step="1" placeholder="27" required>
+                            </div>
+                            <div class="field">
+                                <label for="contacto">Contacto (opcional)</label>
+                                <input type="text" id="contacto" name="contacto" placeholder="Teléfono o correo">
+                            </div>
+                            <button class="btn btn-primary" type="submit" style="width:100%;">Crear persona</button>
+                        </form>
+                    </section>
+
+                    <section class="card" aria-labelledby="lista-titulo">
+                        <h2 id="lista-titulo">Personas registradas</h2>
+                        <div class="crud-bar"><span class="hint">0 registros</span></div>
+                        <div class="table-wrap">
+                            <table class="crud">
+                                <thead><tr><th>Nombre</th><th>Casa</th><th>Contacto</th><th><span class="visually-hidden">Acciones</span></th></tr></thead>
+                                <tbody id="personas-tbody"><tr><td colspan="4"><div class="empty-state">Sin personas. Crea la primera.</div></td></tr></tbody>
+                            </table>
+                        </div>
+                        
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer"><p>J.A.C - Junta de Acción Comunal</p></footer>
+    </div>
+</body>
+</html>

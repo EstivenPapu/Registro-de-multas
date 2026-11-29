@@ -1,258 +1,511 @@
+/* ============================================================
+   Registro de Multas · J.A.C
+   Design tokens + componentes reutilizables (público + admin)
+   ============================================================ */
+
 :root {
-  --brand-azul: #1f6aa5;       
-  --brand-azul-hover: #2980b9; 
-  --brand-azul-muted: #17456b; 
-  
-  --acento-oro: #cca43b;      
-  --acento-oxido: #b05c3d;     
+  /* Marca (se conservan nombres originales) */
+  --brand-azul: #1f6aa5;
+  --brand-azul-hover: #2980b9;
+  --brand-azul-muted: #17456b;
+  --acento-oro: #cca43b;
+  --acento-oxido: #b05c3d;
 
-  --bg-principal: #0d1117;     
-  --bg-tarjeta: #161b22;      
-  --bg-elemento: #21262d;      
+  /* Superficies */
+  --bg-principal: #0d1117;
+  --bg-tarjeta: #161b22;
+  --bg-elemento: #21262d;
   --bg-elemento-hover: #30363d;
+  --bg-surface: #161b22;
 
-  --text-primary: #f0f6fc;     
-  --text-secondary: #8b949e;   
-  --text-muted: #484f58;       
-  --border-sutil: #30363d;  
-  --border-fuerte: #444c56;   
-  --shadow-premium: 0 8px 24px rgba(0, 0, 0, 0.5);
+  /* Texto */
+  --text-primary: #f0f6fc;
+  --text-secondary: #aeb6c0;   /* mejor contraste que #8b949e */
+  --text-muted: #8b949e;
+  --on-primary: #ffffff;
 
-  --success: #2ea043;          
-  --error: #f85149;            
-  --warning: #d29922;        
+  /* Bordes / foco */
+  --border-sutil: #30363d;
+  --border-fuerte: #444c56;
+  --ring: #58a6ff;
 
-  --fuente-pro: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* Estados */
+  --success: #3fb950;
+  --error: #f85149;
+  --warning: #d29922;
+  --pendiente-bg: #3a2d12;
+  --pendiente-fg: #e3b341;
+  --pagado-bg: #10331d;
+  --pagado-fg: #3fb950;
+
+  --shadow-premium: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Escala 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --tap: 44px;                 /* mínimo objetivo táctil */
+  --measure: 640px;
+
+  --fuente-pro: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fuente-base: var(--fuente-pro);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
+
+body,
 .body {
-    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    background-color: var(--bg-principal);
+  font-family: var(--fuente-base);
+  background-color: var(--bg-principal);
+  color: var(--text-primary);
+  font-size: 16px;             /* base 16px */
+  line-height: 1.5;
+  min-height: 100vh;
 }
 
-@media (max-width: 480px ){
-    .img{
-        display: none;
-    }
-    .usuario .btn-usuario{
-        font-size: 8px;
-    }
-    .titulo h1{
-        font-size: 20px;
-    }
-    .titulo p{
-        font-size: 15px;
-    }
+img { max-width: 100%; display: block; }
+
+a { color: var(--ring); }
+
+/* --- Accesibilidad --- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--bg-tarjeta);
+  color: var(--text-primary);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  z-index: 100;
+}
+.skip-link:focus { left: var(--space-2); top: var(--space-2); }
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.oculto { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- Layout --- */
 .container {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .header {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--brand-azul);
-    color: var(--text-primary);
-    padding: 10px;
-    text-align: center;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+  background-color: var(--brand-azul);
+  color: var(--on-primary);
+  padding: var(--space-3) var(--space-4);
+  text-align: center;
 }
-
-.titulo p {
-    font-weight: lighter;
-}
-
-.img img {
-    width: 60px;
-    height: 60px;
-}
-
-.usuario {
-    margin-left: auto;
-}
-
-.btn {
-    background-color: var(--bg-principal);
-    color: var(--text-primary);
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    box-shadow: var(--shadow-premium);
-}
-
-.btn:hover {
-    background-color: var(--brand-azul-hover);
-    color: var(--text-primary);
-    border-radius: 5px;
-}
+.header .titulo h1 { font-size: clamp(1.125rem, 4vw, 1.5rem); line-height: 1.2; }
+.header .titulo p { font-weight: 400; color: rgba(255,255,255,0.9); font-size: 0.9rem; }
+.header .img img { width: 48px; height: 48px; border-radius: var(--radius-sm); }
+.header .usuario { margin-left: auto; }
 
 .main {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 10px;
-    
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: var(--space-5) var(--space-4);
 }
 
+/* --- Botones --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  min-width: var(--tap);
+  background-color: var(--bg-elemento);
+  color: var(--text-primary);
+  border: 1px solid var(--border-fuerte);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, transform .05s ease;
+}
+.btn:hover { background-color: var(--bg-elemento-hover); border-color: var(--ring); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.btn-primary { background-color: var(--brand-azul); border-color: var(--brand-azul); color: var(--on-primary); }
+.btn-primary:hover { background-color: var(--brand-azul-hover); border-color: var(--brand-azul-hover); }
+
+.btn-danger { background-color: transparent; border-color: var(--error); color: var(--error); }
+.btn-danger:hover { background-color: rgba(248,81,73,.12); }
+
+.btn-ghost { background-color: transparent; border-color: transparent; }
+.btn-ghost:hover { background-color: var(--bg-elemento-hover); }
+
+.btn-usuario {
+  background-color: var(--acento-oro);
+  color: #1a1a1a;
+  border-color: var(--acento-oro);
+}
+.btn-usuario:hover { background-color: #e3b341; border-color: #e3b341; }
+
+.btn-consultar { width: 100%; max-width: 320px; }
+
+/* --- Cards / secciones --- */
+.card,
 .consulta-multas {
-    width: 80%;
-    padding: 20px;
-    text-align: center;
-    margin: 10px;
-    background-color: var(--brand-azul-muted);
-    color: var(--text-primary);
-    border-radius: 10px;
-    box-shadow: var(--shadow-premium);
+  width: 100%;
+  max-width: var(--measure);
+  background-color: var(--bg-tarjeta);
+  color: var(--text-primary);
+  border: 1px solid var(--border-sutil);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-premium);
 }
+.consulta-multas { text-align: center; margin-top: var(--space-4); }
+.consulta-multas h2 { font-size: 1.25rem; margin-bottom: var(--space-2); }
+.consulta-multas .lead { color: var(--text-secondary); margin-bottom: var(--space-4); }
 
-.formulario-consulta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 20px;
+/* --- Formularios --- */
+.field { margin-bottom: var(--space-4); text-align: left; }
+.field label,
+.formulario-consulta label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
 }
+.field .hint { color: var(--text-secondary); font-size: 0.875rem; font-weight: 400; margin-top: var(--space-1); }
 
-.input-consulta {
-    padding: 10px;
-    margin: 10px;
-    width: 50%;
-    max-width: 300px;
-    border-radius: 5px;
-    border: none;
+.input-consulta,
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-fuerte);
+  background-color: var(--bg-elemento);
+  color: var(--text-primary);
+  font: inherit;
 }
+.input-consulta { max-width: 320px; margin: 0 auto; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.input-consulta:focus { border-color: var(--ring); }
+.field input[aria-invalid="true"] { border-color: var(--error); }
 
-.oculto {
-    display: none;
-}
+.formulario-consulta { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
 
-.error {
-    color: var(--error);
-}
+.field-error { color: var(--error); font-size: 0.875rem; margin-top: var(--space-1); }
 
+/* --- Estados de mensajes --- */
+.msg { border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin-top: var(--space-3); font-size: 0.95rem; }
+.msg.error, .error-msg, .error { color: var(--error); }
+.error-msg { background-color: rgba(248,81,73,.1); border: 1px solid var(--error); }
+.msg.success { background-color: rgba(63,185,80,.1); border: 1px solid var(--success); color: var(--success); }
+.msg[role="status"], .loading { color: var(--text-secondary); }
+
+/* --- Resultados / multas --- */
 .resultado {
-    width: 90%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--bg-tarjeta);
-    color: var(--text-primary);
-    margin: 40px;
-    padding: 20px;
-    border-radius: 10px;
-    gap: 10px;
-    box-shadow: var(--shadow-premium);
+  width: 100%;
+  max-width: var(--measure);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background-color: var(--bg-tarjeta);
+  color: var(--text-primary);
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--border-sutil);
+  border-radius: var(--radius-lg);
+  gap: var(--space-3);
+  box-shadow: var(--shadow-premium);
 }
-
-h1{
-    font-family: var(--fuente-pro);
-}
+.resultado h2 { font-size: 1.25rem; }
 
 .tarjeta-vecino {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    border: 1px dashed var(--bg-elemento-hover);
-    border-radius: 10px;
-    padding: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border: 1px solid var(--border-sutil);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
 }
+.titulo-multas { width: 100%; }
+.titulo-multas h3 { font-size: 1.05rem; }
+.titulo-multas p { color: var(--text-secondary); font-weight: 400; }
 
-.multas{
-    display: grid;
-    gap: 5px;
-    grid-template-columns: repeat(1, 1fr);
-    width: 100%;
-}
-
-.titulo-multas{
-    width: 100%;
-}
-
-.titulo-multas h4{
-    font-weight: lighter;
-    color: var(--text-secondary);
-}
-
-hr{
-    width: 100%;
-    border: 1px solid var(--bg-elemento-hover);
-}
+.multas { display: grid; gap: var(--space-2); width: 100%; }
 
 .tarjeta-multa {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    border-radius: 5px;
-    background-color: var(--brand-azul-muted);
-    box-shadow: -12px -10px 16px -3px rgba(0,0,0,0.33) inset;
-    -webkit-box-shadow: -12px -10px 16px -3px rgba(0,0,0,0.33) inset;
-    -moz-box-shadow: -12px -10px 16px -3px rgba(0,0,0,0.33) inset;
-    
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elemento);
+  border: 1px solid var(--border-sutil);
+}
+.tarjeta-multa .info h4 { font-size: 0.95rem; }
+.tarjeta-multa .info p { color: var(--text-secondary); font-size: 0.85rem; }
+.values { display: flex; align-items: center; gap: var(--space-3); }
+.valor { color: var(--error); font-weight: 700; white-space: nowrap; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.estado { /* compat */
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.badge-pendiente, .estado.pendiente { background-color: var(--pendiente-bg); color: var(--pendiente-fg); }
+.badge-pagado, .estado.pagado { background-color: var(--pagado-bg); color: var(--pagado-fg); }
+
+.total {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border-fuerte);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elemento);
+}
+.total .amount { color: var(--error); font-size: 1.15rem; font-weight: 800; }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: var(--space-5) var(--space-4);
+  border: 1px dashed var(--border-fuerte);
+  border-radius: var(--radius-md);
 }
 
-.values{
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    margin: 10px;
+hr { width: 100%; border: none; border-top: 1px solid var(--border-sutil); }
+
+/* --- Admin --- */
+.admin-shell { width: 100%; max-width: 1000px; margin: 0 auto; }
+.admin-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) 0; }
+.admin-nav a {
+  min-height: var(--tap);
+  display: inline-flex; align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-sutil);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-tarjeta);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.admin-nav a[aria-current="page"] { border-color: var(--ring); color: var(--ring); }
+
+.login-card { width: 100%; max-width: 420px; margin: var(--space-6) auto; }
+
+.crud-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; align-items: center; margin-bottom: var(--space-4); }
+.crud-grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .crud-grid { grid-template-columns: 1fr 1fr; } }
+
+.table-wrap { width: 100%; overflow-x: auto; }
+table.crud { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.crud th, table.crud td { text-align: left; padding: var(--space-3); border-bottom: 1px solid var(--border-sutil); }
+table.crud th { color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; }
+table.crud .row-actions { display: flex; gap: var(--space-2); justify-content: flex-end; }
+
+.note-preview {
+  background-color: var(--bg-elemento);
+  border: 1px dashed var(--acento-oro);
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-4);
 }
 
-.estado {
-    background-color: rgb(145, 123, 84);
-    padding: 5px;
-    border-radius: 10px;
-    margin-right: 10px;
-    color: rgb(255, 166, 0);
-    font-weight: lighter;
-}
-
-.valor{
-    color: var(--error);
-}
-
-.total{
-    width: 100%;
-    padding: 5px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid var(--bg-elemento-hover);
-    border-radius: 5px;
-}
-
-.total h3{
-    color: var(--error);
-}
-
+/* --- Footer --- */
 .footer {
-    width: 100%;
-    text-align: center;
-    margin-top: auto;
-    background-color: var(--brand-azul);
-    padding: 10px;
-    font-size: 10px;
-    color: var(--text-secondary);
+  width: 100%;
+  text-align: center;
+  background-color: var(--brand-azul);
+  padding: var(--space-4);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+  .header .img { display: none; }
+  .header .usuario { width: 100%; margin-left: 0; }
+  .header .usuario .btn { width: 100%; }
+  .tarjeta-multa { flex-direction: column; align-items: flex-start; }
+  .values { width: 100%; justify-content: space-between; }
+  .resultado, .consulta-multas { padding: var(--space-4); }
+}
+
+/* ============================================================
+   POLISH · mobile-first · animaciones · profesional/simple
+   ============================================================ */
+
+/* safe-area (notch/iOS) */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.header { padding-top: calc(var(--space-3) + env(safe-area-inset-top)); }
+.footer { padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }
+
+/* no zoom iOS en inputs */
+input, select, textarea { font-size: 16px; }
+.input-consulta { font-size: 16px; }
+
+/* no overflow horizontal */
+html { overflow-x: hidden; }
+img, svg, table { max-width: 100%; }
+
+/* --- keyframes --- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes shimmer { 0% { background-position: -200px 0; } 100% { background-position: calc(200px + 100%) 0; } }
+
+/* entradas */
+.main > section { animation: rise .38s ease both; }
+.admin-shell { animation: rise .34s ease both; }
+.login-card { animation: pop .32s ease both; }
+.resultado:not(.oculto) { animation: rise .32s ease both; }
+.resultado .tarjeta-vecino { animation: rise .36s ease both; }
+.tarjeta-multa { animation: fadeIn .28s ease both; }
+.msg { animation: rise .24s ease both; }
+.admin-nav a { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.card { transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.crud tr { transition: background-color .12s ease; }
+.crud tbody tr:hover { background-color: var(--bg-elemento); }
+
+/* botones */
+.btn { transition: background-color .15s ease, border-color .15s ease, transform .05s ease, box-shadow .15s ease; }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .card:hover { border-color: var(--border-fuerte); }
+}
+.btn:active { transform: translateY(1px); }
+
+/* badges */
+.badge { transition: background-color .15s ease; }
+
+/* skip-link */
+.skip-link { transition: left .15s ease, top .15s ease; }
+
+/* --- mobile-first --- */
+@media (max-width: 420px) {
+  .main { padding-left: var(--space-3); padding-right: var(--space-3); }
+  .consulta-multas, .resultado, .card { padding: var(--space-4); }
+  .header { gap: var(--space-2); padding-left: var(--space-3); padding-right: var(--space-3); }
+  .header .titulo h1 { font-size: 1.125rem; }
+  .btn { padding: var(--space-2) var(--space-3); }
+  .btn-consultar { max-width: none; }
+  .admin-shell { padding: 0 var(--space-1); }
+  .crud-bar { flex-direction: column; align-items: stretch; }
+}
+
+/* header admin scroll horizontal en móvil */
+@media (max-width: 640px) {
+  .admin-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: var(--space-1);
+  }
+  .admin-nav::-webkit-scrollbar { display: none; }
+  .admin-nav a { flex: 0 0 auto; white-space: nowrap; }
+  /* una columna */
+  .crud-grid { grid-template-columns: 1fr !important; }
+  /* multa -> apilada */
+  .tarjeta-multa { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .values { width: 100%; justify-content: space-between; }
+  /* acciones -> apiladas */
+  .row-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .row-actions .btn { min-height: 40px; }
+  /* header */
+  .header .usuario { width: 100%; margin-left: 0; justify-content: center; }
+}
+
+/* tablas en móvil: scroll + celdas compactas */
+@media (max-width: 720px) {
+  .table-wrap { margin: 0 calc(var(--space-4) * -1); padding: 0 var(--space-4); }
+  table.crud { font-size: .82rem; }
+  table.crud th, table.crud td { padding: var(--space-2); }
+  /* acciones abajo a la derecha */
+  table.crud .row-actions { flex-wrap: wrap; }
+}
+
+/* escritorio: rejillas + 2 cols */
+@media (min-width: 720px) {
+  .crud-grid { grid-template-columns: 1fr 1fr; }
+  .main { padding-left: var(--space-5); padding-right: var(--space-5); }
+}
+@media (min-width: 1024px) {
+  .admin-shell { max-width: 1100px; }
+  .consulta-multas, .resultado { max-width: 720px; }
+}
+
+/* --- reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover { transform: none !important; }
+  .card:hover { transform: none !important; }
 }
