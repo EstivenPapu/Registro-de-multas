@@ -1,5 +1,4 @@
 # Secretos / config local
-config.js
 .env
 .env.*
 

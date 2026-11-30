@@ -509,3 +509,178 @@ img, svg, table { max-width: 100%; }
   .btn:hover { transform: none !important; }
   .card:hover { transform: none !important; }
 }
+
+/* ============================================================
+   ICONOS + TABLAS · móvil/profesional · SIN emojis
+   ============================================================ */
+
+/* botones de solo icono */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid var(--border-sutil);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .05s ease;
+}
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn:hover { background-color: var(--bg-elemento-hover); color: var(--text-primary); border-color: var(--border-fuerte); }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.icon-btn.danger { color: var(--error); border-color: var(--error); }
+.icon-btn.danger:hover { background-color: rgba(248,81,73,.12); color: var(--error); border-color: var(--error); }
+.icon-btn.success { color: var(--success); border-color: var(--success); }
+.icon-btn.success:hover { background-color: rgba(63,185,80,.12); color: var(--success); }
+.icon-btn[aria-pressed="true"] { background-color: var(--bg-elemento); color: var(--text-primary); }
+
+/* acciones de fila */
+.row-actions { display: inline-flex; gap: var(--space-2); justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+table.crud .row-actions { flex-wrap: nowrap; }
+
+/* --- TABLAS ordenadas --- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-sutil);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-tarjeta);
+}
+table.crud {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .9rem;
+  line-height: 1.4;
+  min-width: 520px;            /* scroll horizontal en móvil, no squash */
+}
+table.crud thead th {
+  position: sticky; top: 0;
+  background-color: var(--bg-elemento);
+  color: var(--text-secondary);
+  text-align: left;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-fuerte);
+  white-space: nowrap;
+}
+table.crud td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-sutil);
+  vertical-align: middle;
+  color: var(--text-primary);
+  background-color: var(--bg-tarjeta);
+}
+table.crud tbody tr:nth-child(even) td { background-color: rgba(255,255,255,.02); }
+table.crud tbody tr:hover td { background-color: var(--bg-elemento); }
+table.crud tbody tr:last-child td { border-bottom: none; }
+/* columna acciones con ancho mínimo, no se queda pequeña */
+table.crud th:last-child,
+table.crud td:last-child { width: 1%; white-space: nowrap; text-align: right; }
+table.crud td.empty,
+table.crud .empty-state { text-align: center; white-space: normal; }
+
+/* móvil: celdas compactas + acciones cómodas */
+@media (max-width: 640px) {
+  table.crud { min-width: 460px; font-size: .85rem; }
+  table.crud thead th, table.crud td { padding: var(--space-2); }
+  table.crud th:last-child, table.crud td:last-child { width: auto; }
+  .icon-btn { width: 40px; height: 40px; min-width: 40px; }
+  .icon-btn svg { width: 17px; height: 17px; }
+}
+@media (max-width: 420px) {
+  .table-wrap { margin-left: calc(var(--space-4) * -1); margin-right: calc(var(--space-4) * -1); border-left: none; border-right: none; border-radius: 0; }
+}
+
+/* ============================================================
+   ADMIN + LOGIN · mobile profesional · responsive-design
+   ============================================================ */
+
+/* dynamic viewport + sin overflow */
+.container { min-height: 100vh; min-height: 100dvh; }
+@supports (height: 100dvh) { .container { min-height: 100dvh; } }
+.admin-shell, .card, .main, .admin-nav, .table-wrap { min-width: 0; max-width: 100%; }
+
+/* LOGIN */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  margin: var(--space-5) auto;
+  padding: var(--space-5);
+}
+.login-card form { display: flex; flex-direction: column; gap: var(--space-1); }
+.login-card .field { margin-bottom: var(--space-3); }
+.login-card .field label { font-size: .95rem; }
+.login-card input { width: 100%; min-height: var(--tap); }
+.login-card button[type="submit"] { width: 100%; min-height: var(--tap); margin-top: var(--space-2); }
+.login-card .field-error { margin-top: var(--space-3); }
+
+@media (max-width: 480px) {
+  .login-card { margin: var(--space-3) auto; padding: var(--space-4); border-radius: var(--radius-md); max-width: none; }
+  .main { padding: var(--space-3); }
+}
+/* login ocupa casi todo en móvil */
+@media (max-width: 420px) {
+  .login-card { margin: var(--space-2) var(--space-1); }
+}
+
+/* ADMIN shell */
+.admin-shell { width: 100%; padding: 0 var(--space-1); }
+
+/* nav compacta en móvil + scroll snap */
+@media (max-width: 768px) {
+  .admin-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: var(--space-2);
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: var(--space-1);
+    margin: var(--space-3) calc(var(--space-1) * -1);
+  }
+  .admin-nav::-webkit-scrollbar { display: none; }
+  .admin-nav a { scroll-snap-align: start; flex: 0 0 auto; min-height: 40px; padding: var(--space-2) var(--space-3); font-size: .9rem; }
+}
+
+/* cards + grid en móvil */
+@media (max-width: 640px) {
+  .crud-grid { grid-template-columns: 1fr !important; gap: var(--space-3); }
+  .card { padding: var(--space-4); border-radius: var(--radius-md); }
+  .crud-bar { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .note-preview { font-size: .85rem; }
+  .admin-shell .crud-grid > .card { min-width: 0; }
+}
+
+/* acciones de fila: que no se aprieten */
+@media (max-width: 720px) {
+  table.crud .row-actions { flex-wrap: wrap; gap: var(--space-1); justify-content: flex-end; }
+  table.crud th:last-child, table.crud td:last-child { min-width: 88px; }
+}
+
+/* escritorio */
+@media (min-width: 1024px) {
+  .admin-shell { padding: 0; }
+  .crud-grid { gap: var(--space-5); }
+}
+
+/* CONTAINER QUERIES (component-level) si el navegador soporta */
+@supports (container-type: inline-size) {
+  .admin-shell { container-type: inline-size; }
+  @container (max-width: 560px) {
+    .admin-shell .crud-grid { grid-template-columns: 1fr; }
+    .admin-shell .tarjeta-multa { flex-direction: column; align-items: stretch; }
+    .admin-shell .values { width: 100%; justify-content: space-between; }
+  }
+}
