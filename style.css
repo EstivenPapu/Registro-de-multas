@@ -684,3 +684,42 @@ table.crud .empty-state { text-align: center; white-space: normal; }
     .admin-shell .values { width: 100%; justify-content: space-between; }
   }
 }
+
+/* ============================================================
+   TABLA · no solapar acciones con info · PC + móvil
+   ============================================================ */
+.table-wrap { position: relative; }
+table.crud { table-layout: auto; border-collapse: separate; border-spacing: 0; }
+
+/* las celdas de información envuelven, no invaden la columna acciones */
+table.crud td { overflow-wrap: anywhere; word-break: break-word; vertical-align: middle; }
+table.crud th { vertical-align: middle; }
+
+/* columna acciones separada con ancho propio, no se encoge bajo el contenido */
+table.crud th:last-child,
+table.crud td:last-child {
+  width: auto !important;
+  min-width: 112px;
+  white-space: nowrap;
+  text-align: right;
+  padding-left: var(--space-4);
+}
+table.crud td:last-child .row-actions { width: 100%; }
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  min-width: 88px;
+}
+table.crud .row-actions { flex-wrap: wrap; white-space: normal; }
+.icon-btn { flex: 0 0 auto; }
+
+/* móvil: acciones en su propia línea si no caben, sin overflow */
+@media (max-width: 640px) {
+  table.crud th:last-child, table.crud td:last-child { min-width: 96px; }
+  table.crud .row-actions { gap: var(--space-1); }
+  .icon-btn { width: 40px; height: 40px; min-width: 40px; }
+}
